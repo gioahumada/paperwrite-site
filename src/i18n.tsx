@@ -32,13 +32,14 @@ export interface Messages {
   writePrefix: string;
   intro: string;
   download: string;
-  latest: (version: string | null, date: string | null) => string;
+  latest: (version: string | null) => string;
   downloadButton: string;
   requirements: string;
   releases: string;
   faqTitle: string;
   faq: Question[];
-  footer: string;
+  footerSource: string;
+  footerReleases: string;
 }
 
 const es: Messages = {
@@ -52,10 +53,9 @@ const es: Messages = {
   intro:
     "Escribe por secciones, cita tus fuentes, agrega gráficos y ecuaciones, y exporta con la plantilla de cada revista. Tus archivos siguen siendo Markdown que cualquier editor puede abrir.",
   download: "Descargar",
-  latest: (version, date) =>
-    ["Última versión", version, date].filter(Boolean).join(" · "),
+  latest: (version) => ["Última versión", version].filter(Boolean).join(" "),
   downloadButton: "Descargar para macOS",
-  requirements: "macOS 13 o posterior · Mac con Apple silicon",
+  requirements: "macOS 13 o posterior, Mac con Apple silicon",
   releases: "Revisar el repositorio de releases en GitHub",
   faqTitle: "Preguntas frecuentes",
   faq: [
@@ -105,7 +105,8 @@ const es: Messages = {
       answer: "Por ahora, solo en macOS.",
     },
   ],
-  footer: "PaperWrite",
+  footerSource: "Código fuente",
+  footerReleases: "Descargas",
 };
 
 const en: Messages = {
@@ -119,9 +120,9 @@ const en: Messages = {
   intro:
     "Write section by section, cite your sources, add charts and equations, and export with each journal's template. Your files stay Markdown that any editor can open.",
   download: "Download",
-  latest: (version, date) => ["Latest version", version, date].filter(Boolean).join(" · "),
+  latest: (version) => ["Latest version", version].filter(Boolean).join(" "),
   downloadButton: "Download for macOS",
-  requirements: "macOS 13 or later · Mac with Apple silicon",
+  requirements: "macOS 13 or later, Mac with Apple silicon",
   releases: "Browse the releases repository on GitHub",
   faqTitle: "Common questions",
   faq: [
@@ -171,7 +172,8 @@ const en: Messages = {
       answer: "For now, only on macOS.",
     },
   ],
-  footer: "PaperWrite",
+  footerSource: "Source code",
+  footerReleases: "Downloads",
 };
 
 export const MESSAGES: Record<Language, Messages> = { es, en };

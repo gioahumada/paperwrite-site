@@ -25,22 +25,9 @@ body {
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   padding: 12px 20px;
-}
-
-.site-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--pw-text);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.site-brand img {
-  border-radius: 5px;
 }
 
 .site-main {
@@ -94,15 +81,9 @@ body {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    var(--pw-glow-1),
-    var(--pw-glow-2),
-    var(--pw-glow-3),
-    var(--pw-glow-1)
-  );
+  background: conic-gradient(from 0deg, #e4e4e7, #f4f4f5, #d4d4d8, #e4e4e7);
   filter: blur(48px);
-  opacity: 0.35;
+  opacity: 0.65;
   animation: glow-turn 14s linear infinite;
 }
 
@@ -235,18 +216,18 @@ body {
 }
 
 .site-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   padding: 24px 16px 32px;
-  text-align: center;
-}
-
-/* On a small pill, so it reads over the dots. */
-.site-footer span {
-  padding: 4px 10px;
-  border: var(--pw-hairline) solid var(--pw-border);
-  border-radius: 999px;
-  background: var(--pw-surface);
   color: var(--pw-text-muted);
   font-size: var(--pw-text-small);
+}
+
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

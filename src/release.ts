@@ -10,13 +10,11 @@ export const LATEST_DOWNLOAD = `${RELEASES_URL}/latest/download/PaperWrite.dmg`;
 
 export interface Release {
   version: string;
-  published: Date;
   download: string;
 }
 
 interface GitHubRelease {
   tag_name: string;
-  published_at: string;
   assets: Array<{ name: string; browser_download_url: string }>;
 }
 
@@ -33,7 +31,6 @@ export function useLatestRelease(): Release | null {
         const dmg = data.assets.find((asset) => asset.name.endsWith(".dmg"));
         setRelease({
           version: data.tag_name,
-          published: new Date(data.published_at),
           download: dmg?.browser_download_url ?? LATEST_DOWNLOAD,
         });
       })

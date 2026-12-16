@@ -844,7 +844,7 @@
 
 /* Lined up with the question's text, after its arrow; it fades in as it slides down. */
 .pw-accordion__answer {
-  padding: 0 calc(4 * var(--pw-step)) calc(3.5 * var(--pw-step))
+  padding: calc(2 * var(--pw-step)) calc(4 * var(--pw-step)) calc(3.5 * var(--pw-step))
     calc(6.5 * var(--pw-step) + var(--pw-icon-size-small));
   color: var(--pw-text-muted);
   line-height: 1.6;

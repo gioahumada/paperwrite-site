@@ -25,7 +25,7 @@ const BAYER = (() => {
 const DOT = 4;
 
 /** How much of the glow's colors the gray dots keep, 0 to 1. */
-const GLOW = 0.3;
+const GLOW = 0;
 
 type Rgb = [number, number, number];
 
@@ -56,7 +56,7 @@ export function Backdrop() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const scheme = matchMedia("(prefers-color-scheme: dark)");
     let colors: Rgb[] = [];
-    let gray: Rgb = [128, 128, 128];
+    let gray: Rgb = [227, 227, 230];
     let width = 0;
     let height = 0;
     let noise = new Float32Array(0);
@@ -68,7 +68,7 @@ export function Backdrop() {
       colors = ["--pw-glow-1", "--pw-glow-2", "--pw-glow-3"].map((name) =>
         rgb(style.getPropertyValue(name) || "#888888"),
       );
-      gray = rgb(style.getPropertyValue("--pw-text-faint") || "#9e9ea6");
+      gray = rgb(style.getPropertyValue("--pw-border") || "#e3e3e6");
     };
 
     const draw = (now: number) => {

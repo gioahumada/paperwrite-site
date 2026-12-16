@@ -11,21 +11,12 @@ const ICON = `${import.meta.env.BASE_URL}icon.png`;
 export function App() {
   const { language, t, setLanguage } = useI18n();
   const release = useLatestRelease();
-  const date = release?.published.toLocaleDateString(language === "es" ? "es-CL" : "en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 
   return (
     <ThemeProvider appearance="system">
       <div className="site">
         <Backdrop />
         <header className="site-header">
-          <a className="site-brand" href={import.meta.env.BASE_URL}>
-            <img src={ICON} alt="" width={22} height={22} />
-            PaperWrite
-          </a>
           <SegmentedControl
             label={t.languageLabel}
             options={["ES", "EN"]}
@@ -51,9 +42,7 @@ export function App() {
             <h2 id="download-title" className="download-title">
               {t.download}
             </h2>
-            <p className="download-latest">
-              {t.latest(release?.version ?? null, date ?? null)}
-            </p>
+            <p className="download-latest">{t.latest(release?.version ?? null)}</p>
             <ButtonLink variant="primary" icon={Download04Icon} href={release?.download ?? LATEST_DOWNLOAD}>
               {t.downloadButton}
             </ButtonLink>
@@ -72,10 +61,13 @@ export function App() {
         </main>
 
         <footer className="site-footer">
-          <span>
-            {t.footer}
-            {release && ` · ${release.version}`}
-          </span>
+          <span>© {new Date().getFullYear()} PaperWrite</span>
+          <a href="https://github.com/gioahumada/paperwrite-site" target="_blank" rel="noreferrer">
+            {t.footerSource}
+          </a>
+          <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+            {t.footerReleases}
+          </a>
         </footer>
       </div>
     </ThemeProvider>
