@@ -24,6 +24,9 @@ const BAYER = (() => {
 /** Each dot's size, in CSS pixels. */
 const DOT = 4;
 
+/** How much of the glow's colors the gray dots keep, 0 to 1. */
+const GLOW = 0.3;
+
 type Rgb = [number, number, number];
 
 function rgb(color: string): Rgb {
@@ -40,8 +43,8 @@ function blend(colors: Rgb[], t: number): Rgb {
   return [0, 1, 2].map((c) => colors[i][c] + (colors[i + 1][c] - colors[i][c]) * f) as Rgb;
 }
 
-/** Dots along the bottom of the page, as gioahumada.cl's, in the colors of PaperWrite's
- * assistant glow: denser toward the bottom, drifting in slow waves. Still when the
+/** Dots along the bottom of the page, as gioahumada.cl's: gray, tinged with the colors of
+ * PaperWrite's assistant glow, denser toward the bottom, drifting in slow waves. Still when the
  * person prefers less motion; paused while the tab is hidden. */
 export function Backdrop() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -53,6 +56,7 @@ export function Backdrop() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const scheme = matchMedia("(prefers-color-scheme: dark)");
     let colors: Rgb[] = [];
+    let gray: Rgb = [128, 128, 128];
     let width = 0;
     let height = 0;
     let noise = new Float32Array(0);
@@ -64,6 +68,7 @@ export function Backdrop() {
       colors = ["--pw-glow-1", "--pw-glow-2", "--pw-glow-3"].map((name) =>
         rgb(style.getPropertyValue(name) || "#888888"),
       );
+      gray = rgb(style.getPropertyValue("--pw-text-faint") || "#9e9ea6");
     };
 
     const draw = (now: number) => {
@@ -79,11 +84,10 @@ export function Backdrop() {
             0.25 * Math.sin(y * 0.16 - t * 0.5 + x * 0.03);
           const value = fade * (0.3 + wave * 0.85);
           const threshold = BAYER[y & 7][x & 7] * 0.5 + noise[y * width + x] * 0.5;
-          const [r, g, b] = blend(colors, x / width + 0.15 * Math.sin(t * 0.2 + y * 0.02));
+          const color = blend(colors, x / width + 0.15 * Math.sin(t * 0.2 + y * 0.02));
           const i = (y * width + x) * 4;
-          data[i] = r;
-          data[i + 1] = g;
-          data[i + 2] = b;
+          // Mostly gray, with a hint of the glow's colors.
+          for (let c = 0; c < 3; c++) data[i + c] = gray[c] + (color[c] - gray[c]) * GLOW;
           data[i + 3] = value > threshold ? 255 : 0;
         }
       }

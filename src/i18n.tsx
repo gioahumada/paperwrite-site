@@ -1,12 +1,24 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
+/** The public repositories the app's store reads its packages from. */
+export const TEMPLATES_URL = "https://github.com/gioahumada/paperwrite-templates";
+export const EXTENSIONS_URL = "https://github.com/gioahumada/paperwrite-extensions";
+
+function Link({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
+
 /** The site's languages: Spanish and English. */
 export type Language = "es" | "en";
 export const LANGUAGES: Language[] = ["es", "en"];
 
 export interface Question {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 /** Every text the site shows, in one language. */
@@ -73,6 +85,17 @@ const es: Messages = {
         "Sí. Exporta a PDF o a una carpeta Typst con plantillas como IEEE, Elsevier, Springer Nature y MDPI, además de tesis e informes de universidades chilenas. La tienda de la app ofrece más.",
     },
     {
+      question: "¿Se pueden instalar extensiones o descargar más plantillas?",
+      answer: (
+        <>
+          Sí, desde la Tienda dentro de la app, que se actualiza sola. Las plantillas y las
+          extensiones viven en repositorios públicos, donde también puedes proponer las tuyas:{" "}
+          <Link href={TEMPLATES_URL}>plantillas</Link> y{" "}
+          <Link href={EXTENSIONS_URL}>extensiones</Link>.
+        </>
+      ),
+    },
+    {
       question: "¿Usa inteligencia artificial?",
       answer:
         "Solo si la activas. El asistente usa los agentes que ya tienes instalados (Claude Code, Codex, Antigravity, Kimi y otros) con tu propia cuenta, o Apple Intelligence directamente en tu Mac. Siempre revisas cada cambio antes de aplicarlo.",
@@ -126,6 +149,17 @@ const en: Messages = {
       question: "Can I export with a journal's template?",
       answer:
         "Yes. Export to PDF or to a Typst folder with templates such as IEEE, Elsevier, Springer Nature, and MDPI, plus theses and reports for Chilean universities. The app's store offers more.",
+    },
+    {
+      question: "Can I install extensions or download more templates?",
+      answer: (
+        <>
+          Yes, from the Store inside the app, which keeps itself up to date. Templates and
+          extensions live in public repositories, where you can also propose your own:{" "}
+          <Link href={TEMPLATES_URL}>templates</Link> and{" "}
+          <Link href={EXTENSIONS_URL}>extensions</Link>.
+        </>
+      ),
     },
     {
       question: "Does it use AI?",

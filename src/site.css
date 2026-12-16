@@ -216,6 +216,11 @@ body {
   background: var(--pw-surface);
 }
 
+.pw-accordion__answer a {
+  color: var(--pw-text);
+  text-underline-offset: 3px;
+}
+
 .site-header,
 .site-main,
 .site-footer {

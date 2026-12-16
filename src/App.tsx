@@ -5,6 +5,9 @@ import { LATEST_DOWNLOAD, RELEASES_URL, useLatestRelease } from "./release";
 import { Backdrop } from "./Backdrop";
 import { Typewriter } from "./Typewriter";
 
+/** The app's icon, wherever the site is served from (GitHub Pages serves it in a folder). */
+const ICON = `${import.meta.env.BASE_URL}icon.png`;
+
 export function App() {
   const { language, t, setLanguage } = useI18n();
   const release = useLatestRelease();
@@ -19,8 +22,8 @@ export function App() {
       <div className="site">
         <Backdrop />
         <header className="site-header">
-          <a className="site-brand" href="./">
-            <img src="/icon.png" alt="" width={22} height={22} />
+          <a className="site-brand" href={import.meta.env.BASE_URL}>
+            <img src={ICON} alt="" width={22} height={22} />
             PaperWrite
           </a>
           <SegmentedControl
@@ -35,7 +38,7 @@ export function App() {
           <section className="hero">
             <div className="hero-mark">
               <span className="hero-glow" aria-hidden />
-              <img className="hero-icon" src="/icon.png" alt="" width={128} height={128} />
+              <img className="hero-icon" src={ICON} alt="" width={128} height={128} />
             </div>
             <h1 className="hero-title">PaperWrite</h1>
             <p className="hero-tagline">
