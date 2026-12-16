@@ -2,6 +2,7 @@ import { Download04Icon } from "@hugeicons/core-free-icons";
 import { Accordion, ButtonLink, SegmentedControl, ThemeProvider } from "./ui";
 import { LANGUAGES, useI18n } from "./i18n";
 import { LATEST_DOWNLOAD, RELEASES_URL, useLatestRelease } from "./release";
+import { Backdrop } from "./Backdrop";
 import { Typewriter } from "./Typewriter";
 
 export function App() {
@@ -16,6 +17,7 @@ export function App() {
   return (
     <ThemeProvider appearance="system">
       <div className="site">
+        <Backdrop />
         <header className="site-header">
           <a className="site-brand" href="./">
             <img src="/icon.png" alt="" width={22} height={22} />
@@ -31,7 +33,10 @@ export function App() {
 
         <main className="site-main">
           <section className="hero">
-            <img className="hero-icon" src="/icon.png" alt="" width={128} height={128} />
+            <div className="hero-mark">
+              <span className="hero-glow" aria-hidden />
+              <img className="hero-icon" src="/icon.png" alt="" width={128} height={128} />
+            </div>
             <h1 className="hero-title">PaperWrite</h1>
             <p className="hero-tagline">
               {t.writePrefix} <Typewriter key={language} words={t.writes} />
@@ -64,8 +69,10 @@ export function App() {
         </main>
 
         <footer className="site-footer">
-          {t.footer}
-          {release && ` · ${release.version}`}
+          <span>
+            {t.footer}
+            {release && ` · ${release.version}`}
+          </span>
         </footer>
       </div>
     </ThemeProvider>

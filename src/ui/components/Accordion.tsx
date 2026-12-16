@@ -35,8 +35,13 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
               aria-labelledby={`${id}-q${index}`}
               className="pw-accordion__fold"
               data-open={expanded}
+              aria-hidden={!expanded}
             >
-              <div className="pw-accordion__answer">{item.answer}</div>
+              {/* The fold clips; the answer inside keeps its padding, so it slides open
+                  whole instead of jumping at the end. */}
+              <div className="pw-accordion__clip">
+                <div className="pw-accordion__answer">{item.answer}</div>
+              </div>
             </div>
           </div>
         );

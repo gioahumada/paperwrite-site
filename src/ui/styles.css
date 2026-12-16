@@ -836,16 +836,27 @@
   grid-template-rows: 1fr;
 }
 
-.pw-accordion__answer {
+/* What the fold clips; nothing inside it changes size as it opens. */
+.pw-accordion__clip {
   min-height: 0;
   overflow: hidden;
-  padding: 0 calc(4 * var(--pw-step)) 0 calc(10.5 * var(--pw-step));
+}
+
+/* Lined up with the question's text, after its arrow; it fades in as it slides down. */
+.pw-accordion__answer {
+  padding: 0 calc(4 * var(--pw-step)) calc(3.5 * var(--pw-step))
+    calc(6.5 * var(--pw-step) + var(--pw-icon-size-small));
   color: var(--pw-text-muted);
   line-height: 1.6;
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--pw-step)));
+  transition: opacity var(--pw-motion-normal) var(--pw-ease-out),
+    transform var(--pw-motion-normal) var(--pw-ease-out);
 }
 
 .pw-accordion__fold[data-open="true"] .pw-accordion__answer {
-  padding-bottom: calc(3 * var(--pw-step));
+  opacity: 1;
+  transform: none;
 }
 
 a.pw-button {
