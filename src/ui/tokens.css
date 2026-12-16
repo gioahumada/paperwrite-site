@@ -1,0 +1,163 @@
+/*
+ * PaperWrite's design tokens, as the desktop app defines them (paperwrite-ui's theme.rs and
+ * motion.rs). Light by default; dark follows the system, or `data-theme="dark"` on any
+ * ancestor (ThemeProvider sets it). Every component reads these, never its own values.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --pw-background: #ffffff;
+  --pw-sidebar: #f5f5f6;
+  --pw-surface: #ffffff;
+  --pw-border: #e3e3e6;
+  --pw-text: #1d1d1f;
+  --pw-text-muted: #6b6b72;
+  --pw-text-faint: #9e9ea6;
+  --pw-hover: #ebebee;
+  --pw-selected: #e1e1e6;
+  --pw-skeleton: #eaeaee;
+  --pw-skeleton-glint: #f6f6f8;
+  --pw-accent: #2f6feb;
+  --pw-accent-hover: #285fca;
+  --pw-accent-text: #ffffff;
+  --pw-control: #ebebee;
+  --pw-control-thumb: #ffffff;
+  --pw-danger: #c93030;
+  --pw-danger-surface: #fdeeee;
+  /* Buttons: a soft gradient from top to bottom with a hairline edge. */
+  --pw-button-primary: linear-gradient(180deg, #3f3f46, #18181b);
+  --pw-button-primary-text: #fafafa;
+  --pw-button-primary-border: #09090b;
+  --pw-button-secondary: linear-gradient(180deg, #ffffff, #f4f4f5);
+  --pw-button-danger: linear-gradient(180deg, #e5484d, #c62a2f);
+  --pw-button-danger-border: #c62a2f;
+  --pw-overlay: rgba(0, 0, 0, 0.18);
+  --pw-selection: rgba(47, 111, 235, 0.25);
+  --pw-glow-1: #8b5cf6;
+  --pw-glow-2: #2f9bff;
+  --pw-glow-3: #ff7a59;
+  --pw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --pw-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --pw-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --pw-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --pw-background: #1c1c1f;
+    --pw-sidebar: #232327;
+    --pw-surface: #212125;
+    --pw-border: #34343a;
+    --pw-text: #e9e9ec;
+    --pw-text-muted: #a1a1a9;
+    --pw-text-faint: #6f6f78;
+    --pw-hover: #2d2d32;
+    --pw-selected: #36363d;
+    --pw-skeleton: #2a2a30;
+    --pw-skeleton-glint: #36363d;
+    --pw-accent: #4c8dff;
+    --pw-accent-hover: #6aa0ff;
+    --pw-control: #2d2d32;
+    --pw-control-thumb: #45454d;
+    --pw-danger: #ff7070;
+    --pw-danger-surface: #3a2224;
+    --pw-button-primary: linear-gradient(180deg, #fafafa, #d4d4d8);
+    --pw-button-primary-text: #18181b;
+    --pw-button-primary-border: #e4e4e7;
+    --pw-button-secondary: linear-gradient(180deg, #3f3f46, #2a2a2e);
+    --pw-button-danger: linear-gradient(180deg, #e5484d, #b4262b);
+    --pw-button-danger-border: #b4262b;
+    --pw-overlay: rgba(0, 0, 0, 0.45);
+    --pw-selection: rgba(76, 141, 255, 0.33);
+    --pw-glow-1: #a78bfa;
+    --pw-glow-2: #4cb2ff;
+    --pw-glow-3: #ff8f6b;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --pw-background: #1c1c1f;
+  --pw-sidebar: #232327;
+  --pw-surface: #212125;
+  --pw-border: #34343a;
+  --pw-text: #e9e9ec;
+  --pw-text-muted: #a1a1a9;
+  --pw-text-faint: #6f6f78;
+  --pw-hover: #2d2d32;
+  --pw-selected: #36363d;
+  --pw-skeleton: #2a2a30;
+  --pw-skeleton-glint: #36363d;
+  --pw-accent: #4c8dff;
+  --pw-accent-hover: #6aa0ff;
+  --pw-control: #2d2d32;
+  --pw-control-thumb: #45454d;
+  --pw-danger: #ff7070;
+  --pw-danger-surface: #3a2224;
+  --pw-button-primary: linear-gradient(180deg, #fafafa, #d4d4d8);
+  --pw-button-primary-text: #18181b;
+  --pw-button-primary-border: #e4e4e7;
+  --pw-button-secondary: linear-gradient(180deg, #3f3f46, #2a2a2e);
+  --pw-button-danger: linear-gradient(180deg, #e5484d, #b4262b);
+  --pw-button-danger-border: #b4262b;
+  --pw-overlay: rgba(0, 0, 0, 0.45);
+  --pw-selection: rgba(76, 141, 255, 0.33);
+  --pw-glow-1: #a78bfa;
+  --pw-glow-2: #4cb2ff;
+  --pw-glow-3: #ff8f6b;
+}
+
+:root {
+  /* Spacing steps of 4px: spacing(n) is calc(n * var(--pw-step)). */
+  --pw-step: 4px;
+  --pw-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui,
+    sans-serif;
+  --pw-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --pw-text-small: 12px;
+  --pw-text-body: 14px;
+  --pw-text-large: 16px;
+  --pw-text-heading: 22px;
+  --pw-document-text: 16px;
+
+  --pw-radius-small: 4px;
+  --pw-radius: 6px;
+  --pw-radius-large: 8px;
+  --pw-radius-dialog: 14px;
+
+  --pw-control-height: 28px;
+  --pw-icon-button-size: 28px;
+  --pw-icon-size: 16px;
+  --pw-icon-size-small: 14px;
+  --pw-row-height: 32px;
+  --pw-row-padding: 10px;
+  --pw-menu-row-height: 28px;
+  --pw-menu-width: 240px;
+  --pw-notice-width: 360px;
+  --pw-dialog-width: 380px;
+  --pw-wide-dialog-width: 560px;
+  --pw-page-width: 760px;
+  --pw-card-width: 420px;
+  --pw-list-max-height: 320px;
+  --pw-switch-width: 34px;
+  --pw-switch-height: 20px;
+  --pw-switch-inset: 2px;
+  --pw-switch-thumb: 14px;
+  --pw-skeleton-line: 14px;
+  --pw-hairline: 1px;
+
+  /* Motion: quick for menus, normal for transfers and folds, pulse for skeletons. */
+  --pw-motion-base: 220ms;
+  --pw-motion-quick: calc(var(--pw-motion-base) / 2);
+  --pw-motion-normal: var(--pw-motion-base);
+  --pw-motion-pulse: calc(var(--pw-motion-base) * 7);
+  --pw-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pw-motion-base: 0ms;
+  }
+}
