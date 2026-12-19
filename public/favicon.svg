@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 -1 110 110">
+  <style>path, ellipse { fill: #1d1d1f } @media (prefers-color-scheme: dark) { path, ellipse { fill: #e9e9ec } }</style>
+  <path d="M39.72 104
+    C79.92 114.91 146.08 36.29 109 8.62
+    C78.93 -13.81 12.27 46.93 21 84.27
+    C21.98 59.88 61.12 22.22 83 35.29
+    C111.74 52.45 66.67 106.67 39.72 104
+    Z"/>
+  <ellipse cx="44.44" cy="81.27" rx="15.80" ry="24.15"
+    transform="rotate(44.05 44.44 81.27)"/>
+</svg>

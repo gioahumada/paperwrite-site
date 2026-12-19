@@ -1,6 +1,6 @@
 # PaperWrite's website
 
-One simple page: the app's icon, the download for the latest version (read from the public
+One simple page: the logo, the download for the latest version (read from the public
 releases repository), a link to that repository, and common questions, in Spanish and
 English (the button in the header, `?lang=en` in a link, or the browser's language).
 
@@ -26,4 +26,7 @@ from GitHub when the page opens, so a new release appears without touching the s
   desktop app's; follow its look when adding to them.
 - `src/site.css`: the page's own layout, after the résumé page of gioahumada.cl: one narrow
   column, little text, room around it.
-- `public/`: the app's icon, from the app's `assets/app-icon/prod/flat.png`.
+- `public/`: the mark (`logo.svg`) and drawn name (`wordmark.svg`), from the app's
+  `assets/brand/`; the favicon (`favicon.svg`, the mark dark or light with the browser, over
+  `favicon.png`); and the app's icon for links and the home screen, from its
+  `assets/app-icon/prod/flat.png`.

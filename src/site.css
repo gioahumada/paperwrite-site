@@ -69,17 +69,22 @@ body {
   }
 }
 
-/* The icon over a soft glow in the assistant's colors, turning slowly. */
-.hero-mark {
+/* The mark and the drawn name side by side, as on the app's startup screen, over a soft glow
+   turning slowly. Both take the text color, so they follow light and dark. */
+.hero-lockup {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 24px 0 0;
+  line-height: 0;
 }
 
 .hero-glow {
   position: absolute;
-  width: 220px;
-  height: 220px;
+  width: 260px;
+  height: 160px;
   border-radius: 50%;
   background: conic-gradient(from 0deg, #e4e4e7, #f4f4f5, #d4d4d8, #e4e4e7);
   filter: blur(48px);
@@ -93,25 +98,29 @@ body {
   }
 }
 
-.hero-icon {
+.hero-logo,
+.hero-wordmark {
   position: relative;
-  width: 128px;
-  height: 128px;
-  border-radius: 28px;
-  box-shadow: var(--pw-shadow-lg);
+  display: inline-block;
+  background: var(--pw-text);
+  mask: var(--shape) center / contain no-repeat;
+  -webkit-mask: var(--shape) center / contain no-repeat;
   animation: pw-pop var(--pw-motion-normal) var(--pw-ease-out);
 }
 
-.hero-title {
-  margin: 28px 0 0;
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.hero-logo {
+  height: 64px;
+  aspect-ratio: 102 / 103;
+}
+
+.hero-wordmark {
+  height: 48px;
+  aspect-ratio: 3753 / 933;
 }
 
 .hero-tagline {
   min-height: 1.4em;
-  margin: 8px 0 0;
+  margin: 20px 0 0;
   color: var(--pw-text);
   font-size: var(--pw-text-large);
 }

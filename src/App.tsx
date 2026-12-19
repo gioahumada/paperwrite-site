@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Download04Icon } from "@hugeicons/core-free-icons";
 import { Accordion, ButtonLink, SegmentedControl, ThemeProvider } from "./ui";
 import { LANGUAGES, useI18n } from "./i18n";
@@ -5,8 +6,9 @@ import { LATEST_DOWNLOAD, RELEASES_URL, useLatestRelease } from "./release";
 import { Backdrop } from "./Backdrop";
 import { Typewriter } from "./Typewriter";
 
-/** The app's icon, wherever the site is served from (GitHub Pages serves it in a folder). */
-const ICON = `${import.meta.env.BASE_URL}icon.png`;
+/** The brand's mark and drawn name, wherever the site is served from (GitHub Pages serves it in a folder). */
+const LOGO = `url(${import.meta.env.BASE_URL}logo.svg)`;
+const WORDMARK = `url(${import.meta.env.BASE_URL}wordmark.svg)`;
 
 export function App() {
   const { language, t, setLanguage } = useI18n();
@@ -27,11 +29,16 @@ export function App() {
 
         <main className="site-main">
           <section className="hero">
-            <div className="hero-mark">
+            <h1 className="hero-lockup">
               <span className="hero-glow" aria-hidden />
-              <img className="hero-icon" src={ICON} alt="" width={128} height={128} />
-            </div>
-            <h1 className="hero-title">PaperWrite</h1>
+              <span className="hero-logo" aria-hidden style={{ "--shape": LOGO } as CSSProperties} />
+              <span
+                className="hero-wordmark"
+                role="img"
+                aria-label="PaperWrite"
+                style={{ "--shape": WORDMARK } as CSSProperties}
+              />
+            </h1>
             <p className="hero-tagline">
               {t.writePrefix} <Typewriter key={language} words={t.writes} />
             </p>
