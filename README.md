@@ -10,7 +10,7 @@ npm run dev       # http://localhost:5173
 npm run build     # the static site, in dist/
 ```
 
-It's published on GitHub Pages at https://gioahumada.github.io/paperwrite-site/: each push to
+It's published on GitHub Pages at https://paperwrite.gioahumada.cl: each push to
 `main` builds it and deploys it (`.github/workflows/pages.yml`). The version shown is read
 from GitHub when the page opens, so a new release appears without touching the site.
 
