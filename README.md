@@ -19,8 +19,8 @@ from GitHub when the page opens, so a new release appears without touching the s
 - `src/App.tsx`: the page.
 - `src/i18n.tsx`: every text, in Spanish and English. A new text goes in `Messages` and in
   both languages.
-- `src/release.ts`: the latest release, from GitHub's API; without it, the button still
-  downloads the latest DMG.
+- `src/release.ts`: the latest release, from GitHub's API; without it, the buttons still
+  download the latest DMG and Windows installer. The visitor's system goes first.
 - `src/ui/`: PaperWrite's components for React (from `paperwrite-ui-react`, plus
   `Accordion` and `ButtonLink`, made for this page). Colors, sizes, and controls are the
   desktop app's; follow its look when adding to them.

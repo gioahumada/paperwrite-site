@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import type { System } from "./release";
 
 /** The public repositories the app's store reads its packages from. */
 export const TEMPLATES_URL = "https://github.com/gioahumada/paperwrite-templates";
@@ -33,8 +34,8 @@ export interface Messages {
   intro: string;
   download: string;
   latest: (version: string | null) => string;
-  downloadButton: string;
-  requirements: string;
+  downloadButton: Record<System, string>;
+  requirements: Record<System, string>;
   releases: string;
   faqTitle: string;
   faq: Question[];
@@ -45,7 +46,7 @@ export interface Messages {
 const es: Messages = {
   title: "PaperWrite: escribe artículos científicos",
   description:
-    "PaperWrite es un espacio para escribir artículos científicos en el Mac: secciones, citas, gráficos y exportación con la plantilla de cada revista.",
+    "PaperWrite es un espacio para escribir artículos científicos en Mac y Windows: secciones, citas, gráficos y exportación con la plantilla de cada revista.",
   languageLabel: "Idioma",
   tagline: "Un espacio para escribir artículos científicos.",
   writePrefix: "Escribe tu",
@@ -54,20 +55,25 @@ const es: Messages = {
     "Escribe por secciones, cita tus fuentes, agrega gráficos y ecuaciones, y exporta con la plantilla de cada revista. Tus archivos siguen siendo Markdown que cualquier editor puede abrir.",
   download: "Descargar",
   latest: (version) => ["Última versión", version].filter(Boolean).join(" "),
-  downloadButton: "Descargar para macOS",
-  requirements: "macOS 13 o posterior, Mac con Apple silicon",
+  downloadButton: { mac: "Descargar para macOS", windows: "Descargar para Windows" },
+  requirements: { mac: "macOS 13 o posterior, Apple silicon", windows: "Windows 11 de 64 bits" },
   releases: "Revisar el repositorio de releases en GitHub",
   faqTitle: "Preguntas frecuentes",
   faq: [
     {
       question: "¿Qué necesito para usarla?",
       answer:
-        "Un Mac con Apple silicon (M1 o posterior) y macOS 13 o posterior. Las funciones con Apple Intelligence necesitan macOS 26 y un Mac compatible.",
+        "Un Mac con Apple silicon (M1 o posterior) y macOS 13 o posterior, o un PC con Windows 11 de 64 bits. Las funciones con Apple Intelligence necesitan macOS 26 y un Mac compatible.",
     },
     {
       question: "macOS dice que no puede comprobar la app. ¿Qué hago?",
       answer:
         "PaperWrite todavía no está notarizada por Apple. La primera vez, haz clic derecho sobre la app y elige Abrir, o ve a Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente. Solo hay que hacerlo una vez.",
+    },
+    {
+      question: "Windows dice que protegió el equipo. ¿Qué hago?",
+      answer:
+        "El instalador todavía no lleva una firma que Windows reconozca. Si lo descargaste desde aquí, pulsa Más información y luego Ejecutar de todas formas. Se instala solo para tu usuario, sin pedir permisos de administrador.",
     },
     {
       question: "¿Cómo se actualiza?",
@@ -77,7 +83,7 @@ const es: Messages = {
     {
       question: "¿Dónde quedan mis archivos?",
       answer:
-        "Cada proyecto es una carpeta en tu Mac, con un archivo Markdown por sección. Puedes abrirlos, editarlos o versionarlos con cualquier otra herramienta; nada queda encerrado en la app.",
+        "Cada proyecto es una carpeta en tu computador, con un archivo Markdown por sección. Puedes abrirlos, editarlos o versionarlos con cualquier otra herramienta; nada queda encerrado en la app.",
     },
     {
       question: "¿Puedo exportar con la plantilla de una revista?",
@@ -101,8 +107,8 @@ const es: Messages = {
         "Solo si la activas. El asistente usa los agentes que ya tienes instalados (Claude Code, Codex, Antigravity, Kimi y otros) con tu propia cuenta, o Apple Intelligence directamente en tu Mac. Siempre revisas cada cambio antes de aplicarlo.",
     },
     {
-      question: "¿Funciona en Windows o Linux?",
-      answer: "Por ahora, solo en macOS.",
+      question: "¿Funciona en Linux?",
+      answer: "Por ahora no: solo en macOS y Windows.",
     },
   ],
   footerSource: "Código fuente",
@@ -112,7 +118,7 @@ const es: Messages = {
 const en: Messages = {
   title: "PaperWrite: write scientific articles",
   description:
-    "PaperWrite is a place to write scientific articles on the Mac: sections, citations, charts, and export with each journal's template.",
+    "PaperWrite is a place to write scientific articles on Mac and Windows: sections, citations, charts, and export with each journal's template.",
   languageLabel: "Language",
   tagline: "A place to write scientific articles.",
   writePrefix: "Write your",
@@ -121,20 +127,25 @@ const en: Messages = {
     "Write section by section, cite your sources, add charts and equations, and export with each journal's template. Your files stay Markdown that any editor can open.",
   download: "Download",
   latest: (version) => ["Latest version", version].filter(Boolean).join(" "),
-  downloadButton: "Download for macOS",
-  requirements: "macOS 13 or later, Mac with Apple silicon",
+  downloadButton: { mac: "Download for macOS", windows: "Download for Windows" },
+  requirements: { mac: "macOS 13 or later, Apple silicon", windows: "Windows 11, 64-bit" },
   releases: "Browse the releases repository on GitHub",
   faqTitle: "Common questions",
   faq: [
     {
       question: "What do I need to use it?",
       answer:
-        "A Mac with Apple silicon (M1 or later) and macOS 13 or later. Features that use Apple Intelligence need macOS 26 and a supported Mac.",
+        "A Mac with Apple silicon (M1 or later) and macOS 13 or later, or a PC with 64-bit Windows 11. Features that use Apple Intelligence need macOS 26 and a supported Mac.",
     },
     {
       question: "macOS says it can't check the app. What do I do?",
       answer:
         "PaperWrite isn't notarized by Apple yet. The first time, right-click the app and choose Open, or go to System Settings → Privacy & Security → Open Anyway. You only have to do it once.",
+    },
+    {
+      question: "Windows says it protected your PC. What do I do?",
+      answer:
+        "The installer doesn't carry a signature Windows recognizes yet. If you downloaded it from here, choose More info, then Run anyway. It installs for your user only, without asking for an administrator.",
     },
     {
       question: "How does it update?",
@@ -144,7 +155,7 @@ const en: Messages = {
     {
       question: "Where are my files?",
       answer:
-        "Each project is a folder on your Mac, with a Markdown file for each section. You can open, edit, or version them with any other tool; nothing is locked inside the app.",
+        "Each project is a folder on your computer, with a Markdown file for each section. You can open, edit, or version them with any other tool; nothing is locked inside the app.",
     },
     {
       question: "Can I export with a journal's template?",
@@ -168,8 +179,8 @@ const en: Messages = {
         "Only if you turn it on. The assistant uses the agents you already have installed (Claude Code, Codex, Antigravity, Kimi, and others) with your own account, or Apple Intelligence right on your Mac. You always review each change before applying it.",
     },
     {
-      question: "Does it work on Windows or Linux?",
-      answer: "For now, only on macOS.",
+      question: "Does it work on Linux?",
+      answer: "Not for now: only on macOS and Windows.",
     },
   ],
   footerSource: "Source code",

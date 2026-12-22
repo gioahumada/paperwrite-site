@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Download04Icon } from "@hugeicons/core-free-icons";
 import { Accordion, ButtonLink, SegmentedControl, ThemeProvider } from "./ui";
 import { LANGUAGES, useI18n } from "./i18n";
-import { LATEST_DOWNLOAD, RELEASES_URL, useLatestRelease } from "./release";
+import { latestDownload, RELEASES_URL, type System, useLatestRelease, visitorSystem } from "./release";
 import { Backdrop } from "./Backdrop";
 import { Typewriter } from "./Typewriter";
 
@@ -13,6 +13,8 @@ const WORDMARK = `url(${import.meta.env.BASE_URL}wordmark.svg)`;
 export function App() {
   const { language, t, setLanguage } = useI18n();
   const release = useLatestRelease();
+  const own = visitorSystem();
+  const systems: System[] = own === "mac" ? ["mac", "windows"] : ["windows", "mac"];
 
   return (
     <ThemeProvider appearance="system">
@@ -50,10 +52,20 @@ export function App() {
               {t.download}
             </h2>
             <p className="download-latest">{t.latest(release?.version ?? null)}</p>
-            <ButtonLink variant="primary" icon={Download04Icon} href={release?.download ?? LATEST_DOWNLOAD}>
-              {t.downloadButton}
-            </ButtonLink>
-            <p className="download-requirements">{t.requirements}</p>
+            <div className="download-systems">
+              {systems.map((system) => (
+                <div key={system} className="download-system">
+                  <ButtonLink
+                    variant={system === own ? "primary" : "secondary"}
+                    icon={Download04Icon}
+                    href={release?.downloads[system] ?? latestDownload(system)}
+                  >
+                    {t.downloadButton[system]}
+                  </ButtonLink>
+                  <p className="download-requirements">{t.requirements[system]}</p>
+                </div>
+              ))}
+            </div>
             <a className="download-releases" href={RELEASES_URL} target="_blank" rel="noreferrer">
               {t.releases}
             </a>
