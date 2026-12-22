@@ -36,6 +36,8 @@ export interface Messages {
   latest: (version: string | null) => string;
   downloadButton: Record<System, string>;
   requirements: Record<System, string>;
+  /** Over both downloads, when the visitor's system has none or isn't known. */
+  chooseSystem: string;
   releases: string;
   faqTitle: string;
   faq: Question[];
@@ -57,6 +59,7 @@ const es: Messages = {
   latest: (version) => ["Última versión", version].filter(Boolean).join(" "),
   downloadButton: { mac: "Descargar para macOS", windows: "Descargar para Windows" },
   requirements: { mac: "macOS 13 o posterior, Apple silicon", windows: "Windows 11 de 64 bits" },
+  chooseSystem: "PaperWrite es una app de escritorio. Elige el sistema de tu computador:",
   releases: "Revisar el repositorio de releases en GitHub",
   faqTitle: "Preguntas frecuentes",
   faq: [
@@ -129,6 +132,7 @@ const en: Messages = {
   latest: (version) => ["Latest version", version].filter(Boolean).join(" "),
   downloadButton: { mac: "Download for macOS", windows: "Download for Windows" },
   requirements: { mac: "macOS 13 or later, Apple silicon", windows: "Windows 11, 64-bit" },
+  chooseSystem: "PaperWrite is a desktop app. Choose your computer's system:",
   releases: "Browse the releases repository on GitHub",
   faqTitle: "Common questions",
   faq: [

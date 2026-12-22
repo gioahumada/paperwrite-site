@@ -14,9 +14,13 @@ export function latestDownload(system: System): string {
   return `${RELEASES_URL}/latest/download/${FILES[system]}`;
 }
 
-/** The visitor's system, whose button goes first; the Mac's when it's neither. */
-export function visitorSystem(): System {
-  return /windows/i.test(navigator.userAgent) ? "windows" : "mac";
+/** The visitor's system; `null` when there's no build for it (Linux, phones) or it doesn't
+ * say. An iPad calls itself a Mac, but no Mac has a touch screen. */
+export function visitorSystem(): System | null {
+  const agent = navigator.userAgent;
+  if (/windows nt/i.test(agent)) return "windows";
+  if (/macintosh/i.test(agent) && navigator.maxTouchPoints <= 1) return "mac";
+  return null;
 }
 
 export interface Release {

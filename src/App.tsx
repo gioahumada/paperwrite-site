@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
-import { Download04Icon } from "@hugeicons/core-free-icons";
-import { Accordion, ButtonLink, SegmentedControl, ThemeProvider } from "./ui";
+import { Accordion, SegmentedControl, ThemeProvider } from "./ui";
 import { LANGUAGES, useI18n } from "./i18n";
-import { latestDownload, RELEASES_URL, type System, useLatestRelease, visitorSystem } from "./release";
+import { RELEASES_URL, useLatestRelease } from "./release";
+import { Downloads } from "./Downloads";
 import { Backdrop } from "./Backdrop";
 import { Typewriter } from "./Typewriter";
 
@@ -13,8 +13,6 @@ const WORDMARK = `url(${import.meta.env.BASE_URL}wordmark.svg)`;
 export function App() {
   const { language, t, setLanguage } = useI18n();
   const release = useLatestRelease();
-  const own = visitorSystem();
-  const systems: System[] = own === "mac" ? ["mac", "windows"] : ["windows", "mac"];
 
   return (
     <ThemeProvider appearance="system">
@@ -52,20 +50,7 @@ export function App() {
               {t.download}
             </h2>
             <p className="download-latest">{t.latest(release?.version ?? null)}</p>
-            <div className="download-systems">
-              {systems.map((system) => (
-                <div key={system} className="download-system">
-                  <ButtonLink
-                    variant={system === own ? "primary" : "secondary"}
-                    icon={Download04Icon}
-                    href={release?.downloads[system] ?? latestDownload(system)}
-                  >
-                    {t.downloadButton[system]}
-                  </ButtonLink>
-                  <p className="download-requirements">{t.requirements[system]}</p>
-                </div>
-              ))}
-            </div>
+            <Downloads release={release} />
             <a className="download-releases" href={RELEASES_URL} target="_blank" rel="noreferrer">
               {t.releases}
             </a>

@@ -174,20 +174,77 @@ body {
   font-size: var(--pw-text-small);
 }
 
-/* A button for each system, side by side while they fit. */
+.system-logo {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+/* The other system's download: there, without competing with the visitor's own. */
+.download-other {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  color: var(--pw-text-muted);
+  font-size: var(--pw-text-body);
+  text-decoration: none;
+}
+
+.download-other .system-logo {
+  width: 12px;
+  height: 12px;
+}
+
+.download-other:hover {
+  color: var(--pw-text);
+}
+
+/* Neither system is the visitor's: both count the same. */
+.download-choose {
+  margin: 0;
+  color: var(--pw-text-muted);
+}
+
 .download-systems {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px 20px;
-  margin-bottom: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 6px 0;
 }
 
 .download-system {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  padding: 20px 24px;
+  border: var(--pw-hairline) solid var(--pw-border);
+  border-radius: var(--pw-radius-dialog);
+  background: var(--pw-surface);
+  color: var(--pw-text);
+  text-decoration: none;
+}
+
+.download-system:hover {
+  background: var(--pw-hover);
+}
+
+.download-system .system-logo {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 4px;
+}
+
+.download-system-name {
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .download-systems {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
 }
 
 .download .pw-button {
